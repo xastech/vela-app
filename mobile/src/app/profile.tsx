@@ -31,7 +31,7 @@ export default function ProfileScreen() {
             <Text style={styles.title}>Профиль</Text>
           </View>
           <View style={styles.headerIcon}>
-            <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>⚙</Text>
           </View>
         </View>
 
@@ -40,7 +40,7 @@ export default function ProfileScreen() {
             <View style={styles.avatar}>
               <Text style={styles.avatarLetter}>{profile.name.trim().charAt(0).toUpperCase()}</Text>
               <View style={styles.avatarSparkle}>
-                <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+                <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>✦</Text>
               </View>
             </View>
             <Text style={styles.profileTitle}>{profile.name}, {profile.age}</Text>
@@ -57,7 +57,7 @@ export default function ProfileScreen() {
               </View>
             ) : null}
             <View style={styles.localNotice}>
-              <Text style={{ color: VelaColors.lavender, fontSize: 15, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+              <Text style={{ color: VelaColors.lavender, fontSize: 15, fontWeight: '700' }}>ⓘ</Text>
               <Text style={styles.localNoticeText}>Черновик пока хранится только в памяти приложения. Сохранение в аккаунт подключим с Supabase.</Text>
             </View>
             <Pressable onPress={() => setIsCreating(true)} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
@@ -69,7 +69,7 @@ export default function ProfileScreen() {
             <View style={styles.avatar}>
               <Text style={styles.avatarLetter}>V</Text>
               <View style={styles.avatarSparkle}>
-                <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+                <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>✦</Text>
               </View>
             </View>
             <Text style={styles.profileTitle}>Твоя история начинается здесь</Text>
@@ -82,14 +82,14 @@ export default function ProfileScreen() {
             <Text style={styles.progressLabel}>Анкета ещё не создана</Text>
             <Pressable onPress={() => setIsCreating(true)} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
               <Text style={styles.primaryButtonText}>Создать анкету</Text>
-              <Text style={{ color: VelaColors.background, fontSize: 16, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+              <Text style={{ color: VelaColors.background, fontSize: 16, fontWeight: '700' }}>↗</Text>
             </Pressable>
           </View>
         )}
 
         <View style={styles.trustCard}>
           <View style={styles.trustIcon}>
-            <Text style={{ color: VelaColors.lavender, fontSize: 19, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.lavender, fontSize: 19, fontWeight: '700' }}>◇</Text>
           </View>
           <View style={styles.trustCopy}>
             <Text style={styles.trustTitle}>Сначала доверие</Text>
