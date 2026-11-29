@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -287,7 +287,6 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
                 options={INTENTIONS}
                 selected={profile.intentions}
                 onSelect={toggleIntention}
-                multiple
                 hint="Можно выбрать до двух вариантов."
               />
 
@@ -296,7 +295,6 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
                 options={INTERESTS}
                 selected={profile.interests}
                 onSelect={toggleInterest}
-                multiple
                 hint={`Выбери до пяти интересов · ${profile.interests.length}/5`}
               />
 
@@ -327,7 +325,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <View style={styles.field}>
       <Text style={styles.fieldLabel}>{label}</Text>
@@ -341,14 +339,12 @@ function ChoiceGroup({
   options,
   selected,
   onSelect,
-  multiple = false,
   hint,
 }: {
   label: string;
   options: string[];
   selected: string | string[];
   onSelect: (value: string) => void;
-  multiple?: boolean;
   hint?: string;
 }) {
   const selectedValues = Array.isArray(selected) ? selected : [selected];
