@@ -26,6 +26,11 @@ export default function DiscoveryScreen() {
   const [worldview,setWorldview]=useState('');
 
   useEffect(()=>{let active=true;loadProfile().then(v=>{if(active)setProfile(v)}).catch(()=>{if(active)setProfile(null)});return()=>{active=false}},[]);
+  const dismissResponder=useMemo(()=>PanResponder.create({
+    onStartShouldSetPanResponder:()=>false,
+    onMoveShouldSetPanResponder:(_,gesture)=>gesture.dy>10&&Math.abs(gesture.dy)>Math.abs(gesture.dx),
+    onPanResponderRelease:(_,gesture)=>{if(gesture.dy>65){setFiltersOpen(false);setRadiusOpen(false);}},
+  }),[]);
   const toggleLimited=(value:string,current:string[],setter:(next:string[])=>void,limit:number)=>{if(current.includes(value)){setter(current.filter(v=>v!==value));return;}if(current.length<limit)setter([...current,value]);};
   const toggleIntention=(value:string)=>toggleLimited(value,intention,setIntention,3);
   const reset=()=>{setSearchGender('Всех');setIntention([]);setMinAge(20);setMaxAge(35);setAgeAny(false);setMinHeight(155);setMaxHeight(195);setHeightAny(true);setDistance(25);setBodyType([]);setBodyAny(true);setWorldview('')};
@@ -34,7 +39,7 @@ export default function DiscoveryScreen() {
     <View style={styles.intro}><Text style={styles.eyebrow}>ТВОЙ ПОДБОР</Text><Text style={styles.title}>Ближе к тем,{"\n"}с кем совпадаешь.</Text><Text style={styles.subtitle}>Меньше случайности. Больше настоящих встреч.</Text></View>
     <Modal visible={filtersOpen} animationType="slide" presentationStyle="fullScreen" onRequestClose={()=>{setFiltersOpen(false);setRadiusOpen(false)}}>
       <SafeAreaView style={styles.filterScreen} edges={['top','left','right','bottom']}>
-        <View style={styles.sheetHeader}>
+        <View {...dismissResponder.panHandlers} style={styles.sheetHeader}>
           <Pressable onPress={()=>radiusOpen?setRadiusOpen(false):setFiltersOpen(false)} style={styles.sheetBack}><Text style={styles.sheetBackText}>{radiusOpen?'‹':'×'}</Text></Pressable>
           <View style={styles.sheetHeading}><Text style={styles.sheetEyebrow}>VELA · ПОДБОР</Text><Text style={styles.sheetTitle}>{radiusOpen?'Радиус поиска':'Фильтры'}</Text></View>
           <Pressable onPress={reset}><Text style={styles.resetText}>Сбросить</Text></Pressable>
