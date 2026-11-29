@@ -10,7 +10,6 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SymbolView } from 'expo-symbols';
 
 import { VelaColors } from '@/constants/theme';
 
@@ -154,11 +153,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
           showsVerticalScrollIndicator={false}>
           <View style={styles.topBar}>
             <Pressable onPress={goBack} hitSlop={12} style={styles.backButton}>
-              <SymbolView
-                name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow-left' }}
-                tintColor={VelaColors.text}
-                size={18}
-              />
+              <Text style={{ color: VelaColors.text, fontSize: 18, fontWeight: '700' }}>{glyphFor(ios)}</Text>
             </Pressable>
             <Text style={styles.stepLabel}>ШАГ {step + 1} ИЗ 3</Text>
             <View style={styles.topSpacer} />
@@ -226,7 +221,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
 
               <View style={styles.photoNote}>
                 <View style={styles.photoNoteIcon}>
-                  <SymbolView name={{ ios: 'camera.fill', android: 'photo_camera', web: 'camera' }} tintColor={VelaColors.lavender} size={20} />
+                  <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>{glyphFor(ios)}</Text>
                 </View>
                 <View style={styles.photoNoteCopy}>
                   <Text style={styles.photoNoteTitle}>Фотографии добавим следующим шагом</Text>
@@ -299,7 +294,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
               />
 
               <View style={styles.privacyNote}>
-                <SymbolView name={{ ios: 'lock.shield.fill', android: 'shield', web: 'shield-check' }} tintColor={VelaColors.lavender} size={18} />
+                <Text style={{ color: VelaColors.lavender, fontSize: 18, fontWeight: '700' }}>{glyphFor(ios)}</Text>
                 <Text style={styles.privacyText}>
                   Ты сможешь изменить анкету позже. Настройки поиска и приватность будут отдельно.
                 </Text>
@@ -311,11 +306,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
 
           <Pressable onPress={continueStep} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
             <Text style={styles.primaryButtonText}>{step === 2 ? 'Посмотреть анкету' : 'Продолжить'}</Text>
-            <SymbolView
-              name={{ ios: 'arrow.right', android: 'arrow_forward', web: 'arrow-right' }}
-              tintColor={VelaColors.background}
-              size={17}
-            />
+            <Text style={{ color: VelaColors.background, fontSize: 17, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </Pressable>
 
           <Text style={styles.footer}>VELA · НАСТОЯЩИЕ ЛЮДИ. НАСТОЯЩИЕ СВЯЗИ.</Text>
@@ -363,7 +354,7 @@ function ChoiceGroup({
               style={[styles.chip, active && styles.chipActive]}>
               <Text style={[styles.chipText, active && styles.chipTextActive]}>{option}</Text>
               {active ? (
-                <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} tintColor={VelaColors.background} size={12} />
+                <Text style={{ color: VelaColors.background, fontSize: 12, fontWeight: '700' }}>{glyphFor(ios)}</Text>
               ) : null}
             </Pressable>
           );
