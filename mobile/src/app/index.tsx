@@ -50,7 +50,7 @@ export default function DiscoveryScreen() {
   return <SafeAreaView style={styles.safeArea} edges={['top','left','right']}><ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <View style={styles.header}><View style={styles.brandRow}><View style={styles.brandMark}><Text style={styles.brandGlyph}>V</Text></View><Text style={styles.wordmark}>Vela</Text></View><Pressable onPress={()=>setFiltersOpen(v=>!v)} style={[styles.filterButton,filtersOpen&&styles.filterButtonActive]}><Text style={styles.filterGlyph}>☷</Text></Pressable></View>
     <View style={styles.intro}><Text style={styles.eyebrow}>ТВОЙ ПОДБОР</Text><Text style={styles.title}>Ближе к тем,{"\n"}с кем совпадаешь.</Text><Text style={styles.subtitle}>Меньше случайности. Больше настоящих встреч.</Text></View>
-    <Modal visible={filtersOpen} animationType="slide" presentationStyle="overFullScreen" transparent statusBarTranslucent onRequestClose={closeFilters}>
+    <Modal visible={filtersOpen} animationType="none" presentationStyle="overFullScreen" transparent statusBarTranslucent onRequestClose={closeFilters}>
       <View style={styles.modalOverlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={closeFilters} />
       <Animated.View style={[styles.filterScreen,{transform:[{translateY:sheetY}]}]}>
