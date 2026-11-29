@@ -24,7 +24,7 @@ export async function loadProfile(): Promise<VelaProfileDraft | null> {
       city: parsed.city,
       height: typeof parsed.height === 'string' ? parsed.height : '',
       bodyType: typeof parsed.bodyType === 'string' ? parsed.bodyType : '',
-      worldview: typeof parsed.worldview === 'string' ? parsed.worldview : '',
+      religion: typeof parsed.religion === 'string' ? parsed.religion : typeof parsed.worldview === 'string' ? parsed.worldview : '',
       about: typeof parsed.about === 'string' ? parsed.about : '',
       interests: Array.isArray(parsed.interests)
         ? parsed.interests.filter((item): item is string => typeof item === 'string')
