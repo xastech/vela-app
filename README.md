@@ -2,7 +2,7 @@
 
 Vela is a mobile dating app focused on genuine connections, verified real people, and a generous free core experience.
 
-> Project status: product concept and technical foundation. The mobile app has not been scaffolded yet.
+> Project status: the Expo + React Native + TypeScript app has been scaffolded, launched in Expo Go on a physical iPhone, and committed to GitHub. The first Vela visual foundation is being prepared on the `feat/vela-visual-foundation` branch; device validation is the next step.
 
 ## Product principles
 
@@ -14,24 +14,35 @@ Vela is a mobile dating app focused on genuine connections, verified real people
 
 ## Initial technical direction
 
-- Mobile: React Native, Expo, TypeScript.
+- Mobile: React Native, Expo, TypeScript, and Expo Router.
 - MVP backend: Supabase (PostgreSQL, Auth, Storage, Realtime), subject to validation as implementation begins.
 - Source control: GitHub.
 - Start as a small, understandable MVP. Avoid premature microservices and paid infrastructure.
 
-## Getting started
+## Local development
 
-The local Expo app will be scaffolded after the development environment is ready.
-
-Planned first local setup:
+From the repository root:
 
 ```powershell
-npx create-expo-app@latest vela-app
-cd vela-app
+cd mobile
+npm install
 npx expo start
 ```
 
-See:
+For a network that blocks local device discovery, use an Expo tunnel:
+
+```powershell
+npx expo start --tunnel
+```
+
+Open the project with Expo Go on a device, or use the web command:
+
+```powershell
+npm run web
+```
+
+## Project documentation
+
 - [Product scope](docs/PRODUCT_SCOPE.md)
 - [Technical decisions](docs/TECHNICAL_DECISIONS.md)
 - [Roadmap](docs/ROADMAP.md)
