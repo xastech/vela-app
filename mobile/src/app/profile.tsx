@@ -24,6 +24,7 @@ const INTERESTS = [
 ];
 const INTENTIONS = ['Серьёзные отношения', 'Новые знакомства', 'Лёгкие свидания'];
 const BODY_TYPES = ['Стройное', 'Спортивное', 'Среднее', 'Крупное'];
+const RELIGIONS = ['Ислам', 'Христианство', 'Иудаизм', 'Буддизм', 'Индуизм', 'Другая религия', 'Не религиозен', 'Не хочу указывать'];
 
 export default function ProfileScreen() {
   const [isCreating, setIsCreating] = useState(false);
@@ -340,6 +341,9 @@ function ProfileSectionEditor({
             <EditorField label="Рост, см" value={draft.height} onChangeText={(value) => update('height', value.replace(/[^0-9]/g, '').slice(0, 3))} keyboardType="number-pad" />
             <Text style={styles.fieldLabel}>Телосложение</Text>
             <ChipGroup values={BODY_TYPES} selected={draft.bodyType ? [draft.bodyType] : []} onToggle={(value) => update('bodyType', value)} />
+            <Text style={styles.fieldLabel}>Религия</Text>
+            <Text style={styles.editorHint}>По желанию. Можно не указывать.</Text>
+            <ChipGroup values={RELIGIONS} selected={draft.religion ? [draft.religion] : []} onToggle={(value) => update('religion', value)} />
             {error ? <Text style={styles.error}>{error}</Text> : null}
             <PrimaryButton title="Сохранить" onPress={save} loading={isSaving} />
           </ScrollView>
