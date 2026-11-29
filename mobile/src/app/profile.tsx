@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { SymbolView } from 'expo-symbols';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -32,7 +31,7 @@ export default function ProfileScreen() {
             <Text style={styles.title}>Профиль</Text>
           </View>
           <View style={styles.headerIcon}>
-            <SymbolView name={{ ios: 'gearshape', android: 'settings', web: 'settings' }} tintColor={VelaColors.lavender} size={20} />
+            <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
         </View>
 
@@ -41,7 +40,7 @@ export default function ProfileScreen() {
             <View style={styles.avatar}>
               <Text style={styles.avatarLetter}>{profile.name.trim().charAt(0).toUpperCase()}</Text>
               <View style={styles.avatarSparkle}>
-                <SymbolView name={{ ios: 'sparkle', android: 'auto_awesome', web: 'sparkles' }} tintColor={VelaColors.background} size={11} />
+                <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>{glyphFor(ios)}</Text>
               </View>
             </View>
             <Text style={styles.profileTitle}>{profile.name}, {profile.age}</Text>
@@ -58,7 +57,7 @@ export default function ProfileScreen() {
               </View>
             ) : null}
             <View style={styles.localNotice}>
-              <SymbolView name={{ ios: 'info.circle', android: 'info', web: 'info' }} tintColor={VelaColors.lavender} size={15} />
+              <Text style={{ color: VelaColors.lavender, fontSize: 15, fontWeight: '700' }}>{glyphFor(ios)}</Text>
               <Text style={styles.localNoticeText}>Черновик пока хранится только в памяти приложения. Сохранение в аккаунт подключим с Supabase.</Text>
             </View>
             <Pressable onPress={() => setIsCreating(true)} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
@@ -70,7 +69,7 @@ export default function ProfileScreen() {
             <View style={styles.avatar}>
               <Text style={styles.avatarLetter}>V</Text>
               <View style={styles.avatarSparkle}>
-                <SymbolView name={{ ios: 'sparkle', android: 'auto_awesome', web: 'sparkles' }} tintColor={VelaColors.background} size={11} />
+                <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>{glyphFor(ios)}</Text>
               </View>
             </View>
             <Text style={styles.profileTitle}>Твоя история начинается здесь</Text>
@@ -83,14 +82,14 @@ export default function ProfileScreen() {
             <Text style={styles.progressLabel}>Анкета ещё не создана</Text>
             <Pressable onPress={() => setIsCreating(true)} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
               <Text style={styles.primaryButtonText}>Создать анкету</Text>
-              <SymbolView name={{ ios: 'arrow.right', android: 'arrow_forward', web: 'arrow-right' }} tintColor={VelaColors.background} size={16} />
+              <Text style={{ color: VelaColors.background, fontSize: 16, fontWeight: '700' }}>{glyphFor(ios)}</Text>
             </Pressable>
           </View>
         )}
 
         <View style={styles.trustCard}>
           <View style={styles.trustIcon}>
-            <SymbolView name={{ ios: 'shield.lefthalf.filled', android: 'verified_user', web: 'shield-check' }} tintColor={VelaColors.lavender} size={19} />
+            <Text style={{ color: VelaColors.lavender, fontSize: 19, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
           <View style={styles.trustCopy}>
             <Text style={styles.trustTitle}>Сначала доверие</Text>
