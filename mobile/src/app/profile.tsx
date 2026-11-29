@@ -8,7 +8,7 @@ const profileItems = [
   { icon: 'person.text.rectangle', title: 'Личные данные', subtitle: 'Фото, имя и информация о себе' },
   { icon: 'slider.horizontal.3', title: 'Настройки поиска', subtitle: 'Кого и где ты хочешь встретить' },
   { icon: 'lock.shield', title: 'Безопасность и приватность', subtitle: 'Защита аккаунта и твои данные' },
-];
+] as const;
 
 export default function ProfileScreen() {
   return (
