@@ -1,8 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Image } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -683,37 +683,6 @@ const styles = StyleSheet.create({
     color: VelaColors.textMuted,
     fontSize: 10,
     lineHeight: 15,
-  },
-  photoNote: {
-    flexDirection: 'row',
-    gap: 12,
-    padding: 15,
-    borderRadius: 18,
-    backgroundColor: VelaColors.surface,
-    borderWidth: 1,
-    borderColor: VelaColors.border,
-  },
-  photoNoteIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 13,
-    backgroundColor: VelaColors.surfaceRaised,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  photoNoteCopy: {
-    flex: 1,
-    gap: 4,
-  },
-  photoNoteTitle: {
-    color: VelaColors.text,
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  photoNoteText: {
-    color: VelaColors.textMuted,
-    fontSize: 11,
-    lineHeight: 16,
   },
   choiceHint: {
     color: VelaColors.textMuted,
