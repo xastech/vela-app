@@ -153,7 +153,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
           showsVerticalScrollIndicator={false}>
           <View style={styles.topBar}>
             <Pressable onPress={goBack} hitSlop={12} style={styles.backButton}>
-              <Text style={{ color: VelaColors.text, fontSize: 18, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+              <Text style={{ color: VelaColors.text, fontSize: 18, fontWeight: '700' }}>‹</Text>
             </Pressable>
             <Text style={styles.stepLabel}>ШАГ {step + 1} ИЗ 3</Text>
             <View style={styles.topSpacer} />
@@ -221,7 +221,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
 
               <View style={styles.photoNote}>
                 <View style={styles.photoNoteIcon}>
-                  <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+                  <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>◎</Text>
                 </View>
                 <View style={styles.photoNoteCopy}>
                   <Text style={styles.photoNoteTitle}>Фотографии добавим следующим шагом</Text>
@@ -294,7 +294,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
               />
 
               <View style={styles.privacyNote}>
-                <Text style={{ color: VelaColors.lavender, fontSize: 18, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+                <Text style={{ color: VelaColors.lavender, fontSize: 18, fontWeight: '700' }}>◇</Text>
                 <Text style={styles.privacyText}>
                   Ты сможешь изменить анкету позже. Настройки поиска и приватность будут отдельно.
                 </Text>
@@ -306,7 +306,7 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
 
           <Pressable onPress={continueStep} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
             <Text style={styles.primaryButtonText}>{step === 2 ? 'Посмотреть анкету' : 'Продолжить'}</Text>
-            <Text style={{ color: VelaColors.background, fontSize: 17, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.background, fontSize: 17, fontWeight: '700' }}>→</Text>
           </Pressable>
 
           <Text style={styles.footer}>VELA · НАСТОЯЩИЕ ЛЮДИ. НАСТОЯЩИЕ СВЯЗИ.</Text>
@@ -354,7 +354,7 @@ function ChoiceGroup({
               style={[styles.chip, active && styles.chipActive]}>
               <Text style={[styles.chipText, active && styles.chipTextActive]}>{option}</Text>
               {active ? (
-                <Text style={{ color: VelaColors.background, fontSize: 12, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+                <Text style={{ color: VelaColors.background, fontSize: 12, fontWeight: '700' }}>✓</Text>
               ) : null}
             </Pressable>
           );
