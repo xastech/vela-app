@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Alert, Image } from 'react-native';
+import { Image } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import {
@@ -169,12 +169,6 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
       photos: current.photos.filter((photo) => photo !== uri),
     }));
 
-    try {
-      const file = new File(uri);
-      if (file.exists && uri.startsWith(Paths.document.uri)) file.delete();
-    } catch {
-      // The profile can still be updated if an old local photo is already unavailable.
-    }
   };
 
   const makeMainPhoto = (uri: string) => {
@@ -610,7 +604,7 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   photoSlot: {
-    width: '31.5%',
+    width: '31%',
     aspectRatio: 0.78,
     borderRadius: 15,
     overflow: 'hidden',
