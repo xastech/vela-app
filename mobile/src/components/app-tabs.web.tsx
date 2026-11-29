@@ -5,7 +5,7 @@ import {
   TabSlot,
   type TabTriggerSlotProps,
 } from 'expo-router/ui';
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { Pressable, Text, StyleSheet } from 'react-native';
 
 import { VelaColors } from '@/constants/theme';
 
@@ -28,7 +28,7 @@ export default function AppTabs() {
   );
 }
 
-function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+function TabButton({ children, isFocused, ref: _tabRef, ...props }: TabTriggerSlotProps) {
   return (
     <Pressable
       {...props}
