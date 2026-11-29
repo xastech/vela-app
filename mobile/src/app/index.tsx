@@ -13,7 +13,7 @@ export default function DiscoveryScreen() {
             <Text style={styles.kicker}>ЗНАКОМСТВА С НАСТОЯЩИМ</Text>
           </View>
           <View style={styles.headerMark}>
-            <Text style={{ color: VelaColors.peach, fontSize: 19, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.peach, fontSize: 19, fontWeight: '700' }}>⚙</Text>
           </View>
         </View>
 
@@ -36,14 +36,14 @@ export default function DiscoveryScreen() {
           <View style={styles.centerArtwork}>
             <View style={styles.artRingOuter}>
               <View style={styles.artRingInner}>
-                <Text style={{ color: VelaColors.peach, fontSize: 42, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+                <Text style={{ color: VelaColors.peach, fontSize: 42, fontWeight: '700' }}>♥</Text>
               </View>
             </View>
             <View style={styles.sparkleTop}>
-              <Text style={{ color: VelaColors.lavender, fontSize: 18, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+              <Text style={{ color: VelaColors.lavender, fontSize: 18, fontWeight: '700' }}>✦</Text>
             </View>
             <View style={styles.sparkleSide}>
-              <Text style={{ color: VelaColors.peach, fontSize: 13, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+              <Text style={{ color: VelaColors.peach, fontSize: 13, fontWeight: '700' }}>✦</Text>
             </View>
           </View>
 
@@ -56,13 +56,13 @@ export default function DiscoveryScreen() {
 
           <View style={styles.cardFooter}>
             <Text style={styles.cardFooterText}>VELA · НАСТОЯЩИЕ ЛЮДИ</Text>
-            <Text style={{ color: VelaColors.textSecondary, fontSize: 15, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.textSecondary, fontSize: 15, fontWeight: '700' }}>↗</Text>
           </View>
         </View>
 
         <View style={styles.promiseRow}>
           <View style={styles.promiseIcon}>
-            <Text style={{ color: VelaColors.lavender, fontSize: 17, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.lavender, fontSize: 17, fontWeight: '700' }}>◇</Text>
           </View>
           <View style={styles.promiseCopy}>
             <Text style={styles.promiseTitle}>Сначала доверие</Text>
