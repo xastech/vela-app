@@ -1,4 +1,3 @@
-import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -14,7 +13,7 @@ export default function ChatsScreen() {
             <Text style={styles.title}>Чаты</Text>
           </View>
           <View style={styles.headerIcon}>
-            <SymbolView name={{ ios: 'bubble.left.and.bubble.right', android: 'chat_bubble', web: 'message-circle' }} tintColor={VelaColors.lavender} size={20} />
+            <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
         </View>
 
@@ -25,7 +24,7 @@ export default function ChatsScreen() {
 
         <View style={styles.matchesCard}>
           <View style={styles.matchIcon}>
-            <SymbolView name={{ ios: 'sparkles', android: 'auto_awesome', web: 'sparkles' }} tintColor={VelaColors.peach} size={22} />
+            <Text style={{ color: VelaColors.peach, fontSize: 22, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
           <View style={styles.matchesCopy}>
             <Text style={styles.matchesTitle}>Здесь будут новые совпадения</Text>
@@ -40,7 +39,7 @@ export default function ChatsScreen() {
 
         <View style={styles.emptyState}>
           <View style={styles.emptyOrb}>
-            <SymbolView name={{ ios: 'paperplane', android: 'send', web: 'send' }} tintColor={VelaColors.lavender} size={25} />
+            <Text style={{ color: VelaColors.lavender, fontSize: 25, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
           <Text style={styles.emptyTitle}>Пока тихо</Text>
           <Text style={styles.emptyText}>Когда появится первое совпадение и начнётся разговор, он будет ждать тебя здесь.</Text>
