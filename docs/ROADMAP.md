@@ -17,9 +17,11 @@ A staged plan. Each stage should produce something testable before moving on.
 
 ## Stage 2: Visual foundation
 - [ ] Add Vela colors, typography, spacing, and reusable components.
-- [ ] Build the three-item bottom navigation.
-- [ ] Implement the profile and discovery screen shells.
-- [ ] Validate the first Vela screens on the physical iPhone.
+- [x] Build the three-item bottom navigation (Chats, Swipes, Profile).
+- [x] Implement the profile hub and dedicated Photos, About, Personal Information, Interests, Preview, and Settings views.
+- [x] Build the discovery screen shell with local filter controls.
+- [x] Build the Chats and new-matches empty states with list filters and search affordance.
+- [ ] Validate the updated Vela screens on the physical iPhone.
 
 Initial visual tokens, three-tab navigation, and screen shells have been prepared on the `feat/vela-visual-foundation` branch. A three-step profile onboarding UI is now being developed on `feat/profile-onboarding`. Keep these tasks open until the code is pulled locally and the screens are tested on-device.
 
