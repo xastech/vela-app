@@ -6,7 +6,7 @@ import { loadProfile } from '@/lib/profile-storage';
 import type { VelaProfileDraft } from '@/components/profile-onboarding';
 
 const BODY_TYPES = ['Стройное', 'Спортивное', 'Среднее', 'Крупное'];
-const RELIGIONS = ['Ислам', 'Христианство', 'Иудаизм', 'Буддизм', 'Индуизм', 'Другая религия', 'Не религиозен', 'Не хочу указывать'];
+const RELIGIONS = ['Ислам', 'Христианство', 'Иудаизм', 'Буддизм', 'Индуизм', 'Другая религия'];
 
 export default function DiscoveryScreen() {
   const [profile,setProfile]=useState<VelaProfileDraft|null>(null);
@@ -15,8 +15,7 @@ export default function DiscoveryScreen() {
   const [minHeight,setMinHeight]=useState(155),[maxHeight,setMaxHeight]=useState(195);
   const [distance,setDistance]=useState(25),[bodyType,setBodyType]=useState<string[]>([]),[religion,setReligion]=useState<string[]>([]);
   useEffect(()=>{let active=true;loadProfile().then(v=>{if(active)setProfile(v)}).catch(()=>{if(active)setProfile(null)});return()=>{active=false}},[]);
-  const toggle=(value:string,current:string[],setter:(next:string[])=>void)=>setter(current.includes(value)?current.filter(v=>v!==value):[...current,value]);
-  const summary=useMemo(()=>`${minAge}–${maxAge} лет · ${minHeight}–${maxHeight} см · до ${distance} км`,[minAge,maxAge,minHeight,maxHeight,distance]);
+  const toggleLimited=(value:string,current:string[],setter:(next:string[])=>void,limit:number)=>{if(current.includes(value)){setter(current.filter(v=>v!==value));return;}if(current.length<limit)setter([...current,value]);};
   const reset=()=>{setMinAge(20);setMaxAge(35);setMinHeight(155);setMaxHeight(195);setDistance(25);setBodyType([]);setReligion([])};
   return <SafeAreaView style={styles.safeArea} edges={['top','left','right']}><ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <View style={styles.header}><View style={styles.brandRow}><View style={styles.brandMark}><Text style={styles.brandGlyph}>V</Text></View><Text style={styles.wordmark}>Vela</Text></View><Pressable onPress={()=>setFiltersOpen(v=>!v)} style={[styles.filterButton,filtersOpen&&styles.filterButtonActive]}><Text style={styles.filterGlyph}>☷</Text></Pressable></View>
@@ -28,9 +27,9 @@ export default function DiscoveryScreen() {
       <View style={styles.divider}/>
       <View style={styles.filterTitleRow}><Text style={styles.filterLabel}>Расстояние</Text><Text style={styles.filterValue}>до {distance} км</Text></View>
       <View style={styles.distanceRow}>{[5,10,25,50,100].map(v=><Pressable key={v} onPress={()=>setDistance(v)} style={[styles.distanceChip,distance===v&&styles.distanceChipActive]}><Text style={[styles.distanceText,distance===v&&styles.distanceTextActive]}>{v}</Text></Pressable>)}</View>
-      <View style={styles.divider}/><Text style={styles.filterLabel}>Телосложение</Text><View style={styles.chips}>{BODY_TYPES.map(v=><FilterChip key={v} label={v} active={bodyType.includes(v)} onPress={()=>toggle(v,bodyType,setBodyType)}/>)}</View>
-      <View style={styles.divider}/><View><Text style={styles.filterLabel}>Религия</Text><Text style={styles.hint}>По желанию. Можно выбрать несколько вариантов.</Text></View>
-      <View style={styles.chips}>{RELIGIONS.map(v=><FilterChip key={v} label={v} active={religion.includes(v)} onPress={()=>toggle(v,religion,setReligion)}/>)}</View>
+      <View style={styles.divider}/><View><Text style={styles.filterLabel}>Телосложение</Text><Text style={styles.hint}>Можно выбрать до двух вариантов.</Text></View><View style={styles.chips}>{BODY_TYPES.map(v=><FilterChip key={v} label={v} active={bodyType.includes(v)} onPress={()=>toggleLimited(v,bodyType,setBodyType,2)}/>)}</View>
+      <View style={styles.divider}/><View><Text style={styles.filterLabel}>Религия</Text><Text style={styles.hint}>Выбери один вариант или оставь без фильтра.</Text></View>
+      <View style={styles.chips}>{RELIGIONS.map(v=><FilterChip key={v} label={v} active={religion.includes(v)} onPress={()=>toggleLimited(v,religion,setReligion,1)}/>)}</View>
       <Text style={styles.footnote}>Выбор добровольный. Фильтры пока сохраняются в этом сеансе и не влияют на серверную ленту.</Text>
     </View>:null}
     <View style={styles.discoveryCard}><View style={styles.glowLarge}/><View style={styles.glowSmall}/><View style={styles.cardTop}><View style={styles.liveDot}/><Text style={styles.cardEyebrow}>VELA · НАСТОЯЩИЕ ЛЮДИ</Text></View>
@@ -38,7 +37,6 @@ export default function DiscoveryScreen() {
       <Text style={styles.cardTitle}>{profile?'Твоя история начинается':'Сначала расскажи о себе'}</Text><Text style={styles.cardDescription}>{profile?'Анкета сохранена на устройстве. Реальные анкеты появятся после подключения серверной ленты.':'Создай профиль, добавь фотографии и расскажи, кого хочешь встретить. После этого подготовим твою ленту.'}</Text>
       <View style={styles.cardDivider}/><View style={styles.trustRow}><Text style={styles.shield}>◇</Text><View style={styles.trustCopy}><Text style={styles.trustTitle}>Сначала доверие</Text><Text style={styles.trustText}>В подбор попадут только пользователи, прошедшие обязательную проверку.</Text></View></View>
     </View>
-    <View style={styles.footerCard}><Text style={styles.footerTitle}>Твои фильтры</Text><Text style={styles.footerText}>{summary}{bodyType.length?` · ${bodyType.length} телослож.`:''}{religion.length?` · ${religion.length} религ.`:''}</Text><Pressable onPress={()=>setFiltersOpen(true)} style={styles.footerButton}><Text style={styles.footerButtonText}>Настроить подбор　→</Text></Pressable></View>
   </ScrollView></SafeAreaView>;
 }
 function FilterChip({label,active,onPress}:{label:string;active:boolean;onPress:()=>void}){return <Pressable onPress={onPress} style={[styles.chip,active&&styles.chipActive]}><Text style={[styles.chipText,active&&styles.chipTextActive]}>{label}</Text></Pressable>}
