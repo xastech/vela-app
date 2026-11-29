@@ -1,20 +1,41 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProfileOnboarding, { type VelaProfileDraft } from '@/components/profile-onboarding';
 import { VelaColors } from '@/constants/theme';
+import { loadProfile, saveProfile } from '@/lib/profile-storage';
 
 export default function ProfileScreen() {
   const [isCreating, setIsCreating] = useState(false);
   const [profile, setProfile] = useState<VelaProfileDraft | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+    loadProfile()
+      .then((savedProfile) => {
+        if (isMounted) setProfile(savedProfile);
+      })
+      .catch(() => {
+        if (isMounted) setLoadError('Не удалось загрузить сохранённую анкету.');
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   if (isCreating) {
     return (
       <ProfileOnboarding
         initialValue={profile}
         onBack={() => setIsCreating(false)}
-        onComplete={(draft) => {
+        onComplete={async (draft) => {
+          await saveProfile(draft);
           setProfile(draft);
           setIsCreating(false);
         }}
@@ -35,7 +56,11 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {profile ? (
+        {isLoading ? (
+          <View style={styles.profileCard}>
+            <Text style={styles.profileDescription}>Загружаем твою анкету…</Text>
+          </View>
+        ) : profile ? (
           <View style={styles.profileCard}>
             <View style={styles.avatar}>
               <Text style={styles.avatarLetter}>{profile.name.trim().charAt(0).toUpperCase()}</Text>
@@ -43,6 +68,12 @@ export default function ProfileScreen() {
                 <Text style={{ color: VelaColors.background, fontSize: 11, fontWeight: '700' }}>✦</Text>
               </View>
             </View>
+            {profile.photos?.[0] ? <Image source={{ uri: profile.photos[0] }} style={styles.profileHeroPhoto} /> : null}
+            {profile.photos && profile.photos.length > 1 ? (
+              <View style={styles.profilePhotoStrip}>
+                {profile.photos.slice(1).map((uri) => <Image key={uri} source={{ uri }} style={styles.profilePhotoThumb} />)}
+              </View>
+            ) : null}
             <Text style={styles.profileTitle}>{profile.name}, {profile.age}</Text>
             <Text style={styles.profileMeta}>{profile.city}{profile.height ? ` · ${profile.height} см` : ''}</Text>
             {profile.about ? <Text style={styles.aboutText}>{profile.about}</Text> : null}
@@ -58,7 +89,7 @@ export default function ProfileScreen() {
             ) : null}
             <View style={styles.localNotice}>
               <Text style={{ color: VelaColors.lavender, fontSize: 15, fontWeight: '700' }}>ⓘ</Text>
-              <Text style={styles.localNoticeText}>Черновик пока хранится только в памяти приложения. Сохранение в аккаунт подключим с Supabase.</Text>
+              <Text style={styles.localNoticeText}>Анкета и фотографии сохранены на этом устройстве. Облачную синхронизацию подключим после настройки аккаунтов Vela.</Text>
             </View>
             <Pressable onPress={() => setIsCreating(true)} style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}>
               <Text style={styles.primaryButtonText}>Редактировать анкету</Text>
@@ -86,6 +117,8 @@ export default function ProfileScreen() {
             </Pressable>
           </View>
         )}
+
+        {loadError ? <Text style={styles.loadError}>{loadError}</Text> : null}
 
         <View style={styles.trustCard}>
           <View style={styles.trustIcon}>
@@ -178,12 +211,40 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  profileHeroPhoto: {
+    width: '100%',
+    height: 300,
+    borderRadius: 20,
+    backgroundColor: VelaColors.surfaceRaised,
+    marginTop: 8,
+  },
+  profilePhotoStrip: {
+    width: '100%',
+    flexDirection: 'row',
+    gap: 7,
+  },
+  profilePhotoThumb: {
+    flex: 1,
+    height: 82,
+    borderRadius: 12,
+    backgroundColor: VelaColors.surfaceRaised,
+  },
+  loadError: {
+    color: '#F2A69A',
+    fontSize: 12,
+    lineHeight: 18,
+  },
   profileTitle: {
     color: VelaColors.text,
     fontSize: 19,
     lineHeight: 25,
     fontWeight: '700',
     textAlign: 'center',
+  },
+  loadError: {
+    color: '#F2A69A',
+    fontSize: 12,
+    lineHeight: 18,
   },
   profileDescription: {
     color: VelaColors.textSecondary,
