@@ -1,26 +1,36 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
 import '@/global.css';
 
 import { Platform } from 'react-native';
 
+export const VelaColors = {
+  background: '#171321',
+  surface: '#211B2D',
+  surfaceRaised: '#2B2339',
+  surfaceSoft: '#342941',
+  lavender: '#C4A8F0',
+  lavenderStrong: '#A985E8',
+  peach: '#F2B6A2',
+  text: '#FAF7FF',
+  textSecondary: '#B7AEC5',
+  textMuted: '#847B93',
+  border: 'rgba(255, 255, 255, 0.09)',
+  glass: 'rgba(255, 255, 255, 0.07)',
+} as const;
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#241D31',
+    background: '#F8F5FB',
+    backgroundElement: '#F0EAF6',
+    backgroundSelected: '#E8DDF3',
+    textSecondary: '#776D84',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: VelaColors.text,
+    background: VelaColors.background,
+    backgroundElement: VelaColors.surface,
+    backgroundSelected: VelaColors.surfaceSoft,
+    textSecondary: VelaColors.textSecondary,
   },
 } as const;
 
@@ -28,13 +38,9 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
@@ -44,10 +50,10 @@ export const Fonts = Platform.select({
     mono: 'monospace',
   },
   web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
+    sans: 'Arial, sans-serif',
+    serif: 'Georgia, serif',
+    rounded: 'Arial, sans-serif',
+    mono: 'monospace',
   },
 });
 
