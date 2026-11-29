@@ -3,22 +3,25 @@
 A staged plan. Each stage should produce something testable before moving on.
 
 ## Stage 0: Development environment
-- [ ] Install Node.js LTS.
-- [ ] Install Visual Studio Code.
-- [ ] Install Git.
-- [ ] Install Expo Go on a phone.
-- [ ] Verify Node, npm, and Git from PowerShell.
+- [x] Install Node.js LTS.
+- [x] Install Visual Studio Code.
+- [x] Install Git.
+- [x] Install Expo Go on a phone.
+- [x] Verify Node, npm, and Git from PowerShell.
 
 ## Stage 1: First running app
-- [ ] Scaffold the Expo + TypeScript project locally.
-- [ ] Run it in Expo Go.
-- [ ] Connect the local folder to this GitHub repository.
-- [ ] Make the first app commit.
+- [x] Scaffold the Expo + TypeScript project locally.
+- [x] Run it in Expo Go on a physical iPhone.
+- [x] Connect the local folder to this GitHub repository.
+- [x] Make the first app commit.
 
 ## Stage 2: Visual foundation
 - [ ] Add Vela colors, typography, spacing, and reusable components.
 - [ ] Build the three-item bottom navigation.
 - [ ] Implement the profile and discovery screen shells.
+- [ ] Validate the first Vela screens on the physical iPhone.
+
+Initial visual tokens, three-tab navigation, and screen shells have been prepared on the `feat/vela-visual-foundation` branch. Keep these tasks open until the branch is pulled locally and the screens are tested on-device.
 
 ## Stage 3: MVP functionality
 - [ ] Authentication and onboarding.
