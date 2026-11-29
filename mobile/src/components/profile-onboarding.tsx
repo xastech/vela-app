@@ -22,7 +22,7 @@ export type VelaProfileDraft = {
   city: string;
   height: string;
   bodyType: string;
-  worldview: string;
+  religion: string;
   about: string;
   interests: string[];
   intentions: string[];
@@ -41,7 +41,7 @@ const EMPTY_PROFILE: VelaProfileDraft = {
   city: '',
   height: '',
   bodyType: '',
-  worldview: '',
+  religion: '',
   about: '',
   interests: [],
   intentions: [],
@@ -70,7 +70,7 @@ const INTENTIONS = [
 ];
 
 const BODY_TYPES = ['Стройное', 'Спортивное', 'Среднее', 'Крупное'];
-const WORLDVIEWS = ['Неважно', 'Традиционные', 'Умеренные', 'Современные'];
+const RELIGIONS = ['Ислам', 'Христианство', 'Иудаизм', 'Буддизм', 'Индуизм', 'Другая религия', 'Не религиозен', 'Не хочу указывать'];
 
 const STEP_TITLES = ['Знакомство начинается', 'Расскажи о себе', 'Что тебе близко?'];
 
@@ -368,10 +368,11 @@ export default function ProfileOnboarding({ initialValue, onBack, onComplete }: 
               />
 
               <ChoiceGroup
-                label="Мировоззрение"
-                options={WORLDVIEWS}
-                selected={profile.worldview}
-                onSelect={(value) => update('worldview', value)}
+                label="Религия"
+                options={RELIGIONS}
+                selected={profile.religion}
+                onSelect={(value) => update('religion', value)}
+                hint="По желанию. Можно не указывать."
               />
 
               <Field label="Немного о себе">
