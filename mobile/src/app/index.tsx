@@ -69,7 +69,7 @@ export default function DiscoveryScreen() {
         </ScrollView> : preferenceOpen === 'Рост' ? <ScrollView contentContainerStyle={styles.detailContent}>
           <Text style={styles.detailTitle}>Рост</Text><Text style={styles.detailSubtitle}>Выбери подходящий диапазон</Text>
           <Text style={styles.detailValue}>{heightAny?'Не важно':`${minHeight}–${maxHeight} см`}</Text>
-          <RangeSlider label="" min={140} max={220} lower={minHeight} upper={maxHeight} unit="см" onChange={(a,b)=>{setMinHeight(a);setMaxHeight(b);setHeightAny(false)}}/>
+          <RangeSlider min={140} max={220} lower={minHeight} upper={maxHeight} onChange={(a,b)=>{setMinHeight(a);setMaxHeight(b);setHeightAny(false)}}/>
           <Pressable onPress={()=>setHeightAny(v=>!v)} style={styles.anyRow}><View style={[styles.checkMark,heightAny&&styles.checkMarkActive]}>{heightAny?<Text style={styles.checkText}>✓</Text>:null}</View><Text style={styles.anyText}>Рост не важен</Text></Pressable>
         </ScrollView> : preferenceOpen === 'Телосложение' ? <ScrollView contentContainerStyle={styles.detailContent}>
           <Text style={styles.detailTitle}>Телосложение</Text><Text style={styles.detailSubtitle}>Можно выбрать до двух вариантов</Text>
@@ -78,9 +78,9 @@ export default function DiscoveryScreen() {
         </ScrollView> : <ScrollView contentContainerStyle={styles.preferenceContent} showsVerticalScrollIndicator={false}>
           <View style={styles.preferenceHeading}><Text style={styles.preferenceTitle}>Предпочтения поиска</Text><Text style={styles.preferenceSubtitle}>Настрой, кого ты хочешь видеть в рекомендациях</Text></View>
           <View style={styles.filterSection}><Text style={styles.sectionPrompt}>Кого искать</Text><View style={styles.genderOptions}>{[{v:'Мужчин',icon:'♂'},{v:'Женщин',icon:'♀'},{v:'Всех',icon:'♧'}].map(item=><Pressable key={item.v} onPress={()=>setSearchGender(item.v)} style={[styles.genderCard,searchGender===item.v&&styles.genderCardActive]}><Text style={[styles.genderIcon,searchGender===item.v&&styles.genderIconActive]}>{item.icon}</Text><Text style={[styles.genderText,searchGender===item.v&&styles.genderTextActive]}>{item.v}</Text></Pressable>)}</View></View>
-          <View style={styles.filterSection}><View style={styles.sectionHeading}><Text style={styles.sectionPrompt}>Возраст</Text><Text style={styles.mainValue}>{minAge}–{maxAge} лет</Text></View><RangeSlider label="" min={18} max={80} lower={minAge} upper={maxAge} unit="лет" onChange={(a,b)=>{setMinAge(a);setMaxAge(b)}}/></View>
+          <View style={styles.filterSection}><View style={styles.sectionHeading}><Text style={styles.sectionPrompt}>Возраст</Text><Text style={styles.mainValue}>{minAge}–{maxAge} лет</Text></View><RangeSlider min={18} max={80} lower={minAge} upper={maxAge} onChange={(a,b)=>{setMinAge(a);setMaxAge(b)}}/></View>
           <View style={styles.filterSection}><View style={styles.sectionHeading}><Text style={styles.sectionPrompt}>Радиус поиска</Text><Text style={styles.mainValue}>до {distance===100?'99+':distance} км</Text></View>
-            <SingleSlider min={0} max={100} step={5} value={distance} onChange={setDistance} unit="км"/>
+            <SingleSlider min={0} max={100} step={5} value={distance} onChange={setDistance}/>
           </View>
           <View style={styles.preferenceDivider}/>
           <View style={styles.filterSection}>
@@ -104,7 +104,7 @@ export default function DiscoveryScreen() {
 }
 function PreferenceRow({icon,title,value,onPress}:{icon:string;title:string;value:string;onPress:()=>void}){return <Pressable onPress={onPress} style={styles.preferenceRow}><Text style={styles.preferenceRowIcon}>{icon}</Text><Text style={styles.preferenceRowTitle}>{title}</Text><Text numberOfLines={1} style={styles.preferenceRowValue}>{value}</Text><Text style={styles.preferenceChevron}>›</Text></Pressable>}
 function FilterChip({label,active,onPress}:{label:string;active:boolean;onPress:()=>void}){return <Pressable onPress={onPress} style={[styles.chip,active&&styles.chipActive]}><Text style={[styles.chipText,active&&styles.chipTextActive]}>{label}</Text></Pressable>}
-function RangeSlider({label,min,max,lower,upper,unit,onChange}:{label:string;min:number;max:number;lower:number;upper:number;unit:string;onChange:(a:number,b:number)=>void}){
+function RangeSlider({min,max,lower,upper,onChange}:{min:number;max:number;lower:number;upper:number;onChange:(a:number,b:number)=>void}){
  const [width,setWidth]=useState(1);
  const current=useRef({lower,upper,onChange,min,max,width});
  const drag=useRef({startLower:lower,startUpper:upper,active:'lower' as 'lower'|'upper'});
@@ -136,10 +136,9 @@ function RangeSlider({label,min,max,lower,upper,unit,onChange}:{label:string;min
    <View pointerEvents="none" style={[styles.thumb,{left,marginLeft:-12}]}/>
    <View pointerEvents="none" style={[styles.thumb,{left:right,marginLeft:-12}]}/>
   </View>
-  <View style={styles.rangeEnds}><Text style={styles.hint}>{min} {unit}</Text><Text style={styles.hint}>{max} {unit}</Text></View>
  </View>;
 }
-function SingleSlider({min,max,step=1,value,onChange,unit}:{min:number;max:number;step?:number;value:number;onChange:(v:number)=>void;unit:string}){
+function SingleSlider({min,max,step=1,value,onChange}:{min:number;max:number;step?:number;value:number;onChange:(v:number)=>void}){
  const [width,setWidth]=useState(1);
  const current=useRef({value,onChange,min,max,width,step});
  const start=useRef(value);
@@ -154,7 +153,7 @@ function SingleSlider({min,max,step=1,value,onChange,unit}:{min:number;max:numbe
  return <View style={styles.rangeBlock}>
   <View style={styles.track} onLayout={e=>setWidth(Math.max(1,e.nativeEvent.layout.width))} {...responder.panHandlers}>
    <View pointerEvents="none" style={styles.trackBase}/><View pointerEvents="none" style={[styles.trackActive,{left:12,width:left-12}]}/><View pointerEvents="none" style={[styles.thumb,{left,marginLeft:-12}]}/>
-  </View><View style={styles.rangeEnds}><Text style={styles.hint}>{min} {unit}</Text><Text style={styles.hint}>{max} {unit}</Text></View>
+  </View>
  </View>;
 }const styles=StyleSheet.create({
  safeArea:{flex:1,backgroundColor:VelaColors.background},content:{paddingHorizontal:20,paddingTop:8,paddingBottom:34,gap:20},header:{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
