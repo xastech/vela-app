@@ -6,8 +6,7 @@ import {
   type TabTriggerSlotProps,
   type TabListProps,
 } from 'expo-router/ui';
-import { SymbolView } from 'expo-symbols';
-import { Pressable, View, StyleSheet } from 'react-native';
+import { Pressable, Text, View, StyleSheet } from 'react-native';
 
 import { VelaColors } from '@/constants/theme';
 
@@ -18,13 +17,13 @@ export default function AppTabs() {
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="chats" href="/chats" asChild>
-            <TabButton icon="bubble.left.and.bubble.right">Чаты</TabButton>
+            <TabButton>Чаты</TabButton>
           </TabTrigger>
           <TabTrigger name="index" href="/" asChild>
-            <TabButton icon="heart">Свайпы</TabButton>
+            <TabButton>Свайпы</TabButton>
           </TabTrigger>
           <TabTrigger name="profile" href="/profile" asChild>
-            <TabButton icon="person.crop.circle">Профиль</TabButton>
+            <TabButton>Профиль</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -32,28 +31,12 @@ export default function AppTabs() {
   );
 }
 
-function TabButton({
-  children,
-  isFocused,
-  icon,
-  ...props
-}: TabTriggerSlotProps & { icon: string }) {
+function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
   return (
     <Pressable
       {...props}
       style={[styles.tabButton, isFocused && styles.tabButtonActive]}>
-      <SymbolView
-        name={{ ios: icon, web: icon }}
-        tintColor={isFocused ? VelaColors.peach : VelaColors.textMuted}
-        size={18}
-      />
-      <View>
-        <View style={styles.labelWrap}>
-          <View style={styles.labelText}>
-            {children}
-          </View>
-        </View>
-      </View>
+      <Text style={[styles.label, isFocused && styles.labelActive]}>{children}</Text>
     </Pressable>
   );
 }
@@ -89,10 +72,8 @@ const styles = StyleSheet.create({
   tabButton: {
     flex: 1,
     minHeight: 54,
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 7,
     borderRadius: 22,
     paddingHorizontal: 8,
     paddingVertical: 10,
@@ -100,12 +81,12 @@ const styles = StyleSheet.create({
   tabButtonActive: {
     backgroundColor: '#40334F',
   },
-  labelWrap: {
-    alignItems: 'center',
-  },
-  labelText: {
-    color: VelaColors.text,
+  label: {
+    color: VelaColors.textMuted,
     fontSize: 12,
     fontWeight: '600',
+  },
+  labelActive: {
+    color: VelaColors.peach,
   },
 });
