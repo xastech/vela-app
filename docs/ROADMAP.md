@@ -27,8 +27,10 @@ Initial visual tokens, three-tab navigation, and screen shells have been prepare
 - [ ] Authentication and onboarding.
 - [ ] Profile creation and photo storage.
   - [x] Build a three-step profile form UI (basic details, about, interests and dating intentions).
-  - [ ] Add photo selection, upload and secure storage.
-  - [ ] Persist profile drafts and completed profiles in Supabase.
+  - [x] Add device photo selection (up to six), main-photo ordering, removal, and app-document storage.
+  - [x] Persist profile drafts locally with AsyncStorage.
+  - [ ] Upload profile photos to private Supabase Storage after account/auth setup.
+  - [ ] Persist profiles in Supabase with RLS after account/auth setup.
 - [ ] Discovery feed and filters.
 - [ ] Likes and mutual matches.
 - [ ] Chat list and messaging.
