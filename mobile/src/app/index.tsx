@@ -1,4 +1,3 @@
-import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -14,7 +13,7 @@ export default function DiscoveryScreen() {
             <Text style={styles.kicker}>ЗНАКОМСТВА С НАСТОЯЩИМ</Text>
           </View>
           <View style={styles.headerMark}>
-            <SymbolView name={{ ios: 'sparkles', android: 'auto_awesome', web: 'sparkles' }} tintColor={VelaColors.peach} size={19} />
+            <Text style={{ color: VelaColors.peach, fontSize: 19, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
         </View>
 
@@ -37,14 +36,14 @@ export default function DiscoveryScreen() {
           <View style={styles.centerArtwork}>
             <View style={styles.artRingOuter}>
               <View style={styles.artRingInner}>
-                <SymbolView name={{ ios: 'heart.fill', android: 'favorite', web: 'heart' }} tintColor={VelaColors.peach} size={42} />
+                <Text style={{ color: VelaColors.peach, fontSize: 42, fontWeight: '700' }}>{glyphFor(ios)}</Text>
               </View>
             </View>
             <View style={styles.sparkleTop}>
-              <SymbolView name={{ ios: 'sparkle', android: 'auto_awesome', web: 'sparkles' }} tintColor={VelaColors.lavender} size={18} />
+              <Text style={{ color: VelaColors.lavender, fontSize: 18, fontWeight: '700' }}>{glyphFor(ios)}</Text>
             </View>
             <View style={styles.sparkleSide}>
-              <SymbolView name={{ ios: 'sparkle', android: 'auto_awesome', web: 'sparkles' }} tintColor={VelaColors.peach} size={13} />
+              <Text style={{ color: VelaColors.peach, fontSize: 13, fontWeight: '700' }}>{glyphFor(ios)}</Text>
             </View>
           </View>
 
@@ -57,13 +56,13 @@ export default function DiscoveryScreen() {
 
           <View style={styles.cardFooter}>
             <Text style={styles.cardFooterText}>VELA · НАСТОЯЩИЕ ЛЮДИ</Text>
-            <SymbolView name={{ ios: 'arrow.up.right', android: 'north_east', web: 'arrow-up-right' }} tintColor={VelaColors.textSecondary} size={15} />
+            <Text style={{ color: VelaColors.textSecondary, fontSize: 15, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
         </View>
 
         <View style={styles.promiseRow}>
           <View style={styles.promiseIcon}>
-            <SymbolView name={{ ios: 'shield.lefthalf.filled', android: 'verified_user', web: 'shield-check' }} tintColor={VelaColors.lavender} size={17} />
+            <Text style={{ color: VelaColors.lavender, fontSize: 17, fontWeight: '700' }}>{glyphFor(ios)}</Text>
           </View>
           <View style={styles.promiseCopy}>
             <Text style={styles.promiseTitle}>Сначала доверие</Text>
