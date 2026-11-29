@@ -239,6 +239,17 @@ function ProfileSectionEditor({
   };
 
   const save = async () => {
+    if (section === 'photos' && draft.photos.length === 0) {
+      setError('Добавь хотя бы одну фотографию.');
+      return;
+    }
+    if (section === 'personal') {
+      const age = Number(draft.age);
+      if (!draft.name.trim() || !draft.city.trim() || !Number.isInteger(age) || age < 18 || age > 99) {
+        setError('Проверь имя, город и возраст. Vela доступна с 18 лет.');
+        return;
+      }
+    }
     setIsSaving(true);
     setError('');
     try {
@@ -328,7 +339,7 @@ function ProfileSectionEditor({
             <EditorField label="Город" value={draft.city} onChangeText={(value) => update('city', value)} />
             <EditorField label="Рост, см" value={draft.height} onChangeText={(value) => update('height', value.replace(/[^0-9]/g, '').slice(0, 3))} keyboardType="number-pad" />
             <Text style={styles.fieldLabel}>Телосложение</Text>
-            <ChipGroup values={BODY_TYPES} selected={draft.bodyType ? [draft.bodyType] : []} onToggle={(value) => update('bodyType', value)} single />
+            <ChipGroup values={BODY_TYPES} selected={draft.bodyType ? [draft.bodyType] : []} onToggle={(value) => update('bodyType', value)} />
             {error ? <Text style={styles.error}>{error}</Text> : null}
             <PrimaryButton title="Сохранить" onPress={save} loading={isSaving} />
           </ScrollView>
@@ -405,7 +416,6 @@ function ChipGroup({
   values: string[];
   selected: string[];
   onToggle: (value: string) => void;
-  single?: boolean;
   readOnly?: boolean;
 }) {
   return (
