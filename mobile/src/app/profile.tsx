@@ -410,7 +410,6 @@ function ChipGroup({
   values,
   selected,
   onToggle,
-  single = false,
   readOnly = false,
 }: {
   values: string[];
