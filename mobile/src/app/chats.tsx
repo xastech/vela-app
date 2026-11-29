@@ -13,7 +13,7 @@ export default function ChatsScreen() {
             <Text style={styles.title}>Чаты</Text>
           </View>
           <View style={styles.headerIcon}>
-            <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.lavender, fontSize: 20, fontWeight: '700' }}>⚙</Text>
           </View>
         </View>
 
@@ -24,7 +24,7 @@ export default function ChatsScreen() {
 
         <View style={styles.matchesCard}>
           <View style={styles.matchIcon}>
-            <Text style={{ color: VelaColors.peach, fontSize: 22, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.peach, fontSize: 22, fontWeight: '700' }}>♥</Text>
           </View>
           <View style={styles.matchesCopy}>
             <Text style={styles.matchesTitle}>Здесь будут новые совпадения</Text>
@@ -39,7 +39,7 @@ export default function ChatsScreen() {
 
         <View style={styles.emptyState}>
           <View style={styles.emptyOrb}>
-            <Text style={{ color: VelaColors.lavender, fontSize: 25, fontWeight: '700' }}>{glyphFor(ios)}</Text>
+            <Text style={{ color: VelaColors.lavender, fontSize: 25, fontWeight: '700' }}>✦</Text>
           </View>
           <Text style={styles.emptyTitle}>Пока тихо</Text>
           <Text style={styles.emptyText}>Когда появится первое совпадение и начнётся разговор, он будет ждать тебя здесь.</Text>
