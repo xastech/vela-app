@@ -241,11 +241,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
   },
-  loadError: {
-    color: '#F2A69A',
-    fontSize: 12,
-    lineHeight: 18,
-  },
   profileDescription: {
     color: VelaColors.textSecondary,
     fontSize: 12,
