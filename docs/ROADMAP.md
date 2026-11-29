@@ -21,11 +21,14 @@ A staged plan. Each stage should produce something testable before moving on.
 - [ ] Implement the profile and discovery screen shells.
 - [ ] Validate the first Vela screens on the physical iPhone.
 
-Initial visual tokens, three-tab navigation, and screen shells have been prepared on the `feat/vela-visual-foundation` branch. Keep these tasks open until the branch is pulled locally and the screens are tested on-device.
+Initial visual tokens, three-tab navigation, and screen shells have been prepared on the `feat/vela-visual-foundation` branch. A three-step profile onboarding UI is now being developed on `feat/profile-onboarding`. Keep these tasks open until the code is pulled locally and the screens are tested on-device.
 
 ## Stage 3: MVP functionality
 - [ ] Authentication and onboarding.
 - [ ] Profile creation and photo storage.
+  - [x] Build a three-step profile form UI (basic details, about, interests and dating intentions).
+  - [ ] Add photo selection, upload and secure storage.
+  - [ ] Persist profile drafts and completed profiles in Supabase.
 - [ ] Discovery feed and filters.
 - [ ] Likes and mutual matches.
 - [ ] Chat list and messaging.
