@@ -62,7 +62,7 @@ export default function DiscoveryScreen() {
         <View style={styles.sheetHeader}>
           <View {...dismissResponder.panHandlers} style={styles.dragHandleArea}><View style={styles.dragHandle}/></View>
           <Pressable onPress={()=>radiusOpen?setRadiusOpen(false):preferenceOpen?setPreferenceOpen(''):closeFilters()} style={styles.sheetBack}><Text style={styles.sheetBackText}>{radiusOpen||preferenceOpen?'‹':'×'}</Text></Pressable>
-          <View style={styles.sheetHeading}><Text style={styles.sheetEyebrow}>VELA · ПОДБОР</Text><Text style={styles.sheetTitle}>{radiusOpen?'Радиус поиска':preferenceOpen||'Фильтры'}</Text></View>
+          <View style={styles.sheetHeading}><Text style={styles.sheetTitle}>{radiusOpen?'Радиус поиска':preferenceOpen||'Фильтры'}</Text></View>
           {!radiusOpen&&!preferenceOpen?<Pressable onPress={reset}><Text style={styles.resetText}>Сбросить</Text></Pressable>:<View style={styles.resetPlaceholder}/>}
         </View>
         {radiusOpen ? <View style={styles.detailPage}>
@@ -92,7 +92,7 @@ export default function DiscoveryScreen() {
           <View style={styles.optionList}>{BODY_TYPES.map(v=><Pressable key={v} onPress={()=>{if(bodyType.includes(v)){const next=bodyType.filter(item=>item!==v);setBodyType(next);setBodyAny(next.length===0);}else if(bodyType.length<2){setBodyType([...bodyType,v]);setBodyAny(false);}}} style={[styles.optionRow,bodyType.includes(v)&&!bodyAny&&styles.optionRowActive]}><Text style={styles.optionText}>{v}</Text><Text style={styles.optionCheck}>{bodyType.includes(v)&&!bodyAny?'✓':'○'}</Text></Pressable>)}</View>
           <Pressable onPress={()=>setBodyAny(v=>!v)} style={styles.anyRow}><View style={[styles.checkMark,bodyAny&&styles.checkMarkActive]}>{bodyAny?<Text style={styles.checkText}>✓</Text>:null}</View><Text style={styles.anyText}>Телосложение не важно</Text></Pressable>
         </ScrollView> : <ScrollView contentContainerStyle={styles.preferenceContent} showsVerticalScrollIndicator={false}>
-          <View style={styles.preferenceHeading}><Text style={styles.preferenceTitle}>Предпочтения поиска</Text><Text style={styles.preferenceSubtitle}>Настрой, кого ты хочешь видеть в рекомендациях</Text></View>
+          
           <View style={styles.filterSection}><Text style={styles.sectionPrompt}>Кого искать</Text><View style={styles.genderOptions}>{[{v:'Мужчин',icon:'♂'},{v:'Женщин',icon:'♀'},{v:'Всех',icon:'♧'}].map(item=><Pressable key={item.v} onPress={()=>setSearchGender(item.v)} style={[styles.genderCard,searchGender===item.v&&styles.genderCardActive]}><Text style={[styles.genderIcon,searchGender===item.v&&styles.genderIconActive]}>{item.icon}</Text><Text style={[styles.genderText,searchGender===item.v&&styles.genderTextActive]}>{item.v}</Text></Pressable>)}</View></View>
           <View style={styles.filterSection}><View style={styles.sectionHeading}><Text style={styles.sectionPrompt}>Возраст</Text><Text style={styles.mainValue}>{minAge}–{maxAge} лет</Text></View><RangeSlider min={18} max={80} lower={minAge} upper={maxAge} onChange={(a,b)=>{setMinAge(a);setMaxAge(b)}}/></View>
           <View style={styles.filterSection}><View style={styles.sectionHeading}><Text style={styles.sectionPrompt}>Радиус поиска</Text><Text style={styles.mainValue}>до {distance===100?'99+':distance} км</Text></View>
