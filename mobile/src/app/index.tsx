@@ -61,7 +61,7 @@ export default function DiscoveryScreen() {
       <SafeAreaView style={styles.filterSafeArea} edges={['top','left','right','bottom']}>
         <View style={styles.sheetHeader}>
           <View {...dismissResponder.panHandlers} style={styles.dragHandleArea}><View style={styles.dragHandle}/></View>
-          <Pressable onPress={()=>radiusOpen?setRadiusOpen(false):preferenceOpen?setPreferenceOpen(''):closeFilters()} style={styles.sheetBack}><Text style={styles.sheetBackText}>{radiusOpen||preferenceOpen?'‹':'×'}</Text></Pressable>
+          {radiusOpen||preferenceOpen?<Pressable onPress={()=>radiusOpen?setRadiusOpen(false):setPreferenceOpen('')} style={styles.sheetBack}><Text style={styles.sheetBackText}>‹</Text></Pressable>:null}
           <View style={styles.sheetHeading}><Text style={styles.sheetTitle}>{radiusOpen?'Радиус поиска':preferenceOpen||'Фильтры'}</Text></View>
           {!radiusOpen&&!preferenceOpen?<Pressable onPress={reset}><Text style={styles.resetText}>Сбросить</Text></Pressable>:<View style={styles.resetPlaceholder}/>}
         </View>
