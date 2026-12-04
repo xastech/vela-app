@@ -31,6 +31,14 @@
           "backgroundColor": "#171321",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Vela использует выбранные тобой фотографии для создания анкеты.",
+          "cameraPermission": "Vela использует камеру, когда ты решишь сделать фото для анкеты.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

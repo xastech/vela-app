@@ -3,18 +3,18 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 export const VelaColors = {
-  background: '#171321',
-  surface: '#211B2D',
-  surfaceRaised: '#2B2339',
-  surfaceSoft: '#342941',
-  lavender: '#C4A8F0',
-  lavenderStrong: '#A985E8',
-  peach: '#F2B6A2',
-  text: '#FAF7FF',
-  textSecondary: '#B7AEC5',
-  textMuted: '#847B93',
-  border: 'rgba(255, 255, 255, 0.09)',
-  glass: 'rgba(255, 255, 255, 0.07)',
+  background: '#1B1229',
+  surface: '#2A1B33',
+  surfaceRaised: '#3A2358',
+  surfaceSoft: '#51375D',
+  lavender: '#E9D6FF',
+  lavenderStrong: '#C8A4FF',
+  peach: '#FFB199',
+  text: '#FBF5FF',
+  textSecondary: '#D4C6DC',
+  textMuted: '#A795B2',
+  border: 'rgba(233, 214, 255, 0.13)',
+  glass: 'rgba(233, 214, 255, 0.08)',
 } as const;
 
 export const Colors = {

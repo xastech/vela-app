@@ -4,9 +4,8 @@ import {
   TabTrigger,
   TabSlot,
   type TabTriggerSlotProps,
-  type TabListProps,
 } from 'expo-router/ui';
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { Pressable, Text, StyleSheet } from 'react-native';
 
 import { VelaColors } from '@/constants/theme';
 
@@ -14,8 +13,7 @@ export default function AppTabs() {
   return (
     <Tabs>
       <TabSlot style={styles.slot} />
-      <TabList asChild>
-        <CustomTabList>
+      <TabList style={styles.tabListContainer}>
           <TabTrigger name="chats" href="/chats" asChild>
             <TabButton>Чаты</TabButton>
           </TabTrigger>
@@ -25,27 +23,18 @@ export default function AppTabs() {
           <TabTrigger name="profile" href="/profile" asChild>
             <TabButton>Профиль</TabButton>
           </TabTrigger>
-        </CustomTabList>
       </TabList>
     </Tabs>
   );
 }
 
-function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+function TabButton({ children, isFocused, ref: _tabRef, ...props }: TabTriggerSlotProps) {
   return (
     <Pressable
       {...props}
       style={[styles.tabButton, isFocused && styles.tabButtonActive]}>
       <Text style={[styles.label, isFocused && styles.labelActive]}>{children}</Text>
     </Pressable>
-  );
-}
-
-function CustomTabList(props: TabListProps) {
-  return (
-    <View {...props} style={styles.tabListContainer}>
-      {props.children}
-    </View>
   );
 }
 
